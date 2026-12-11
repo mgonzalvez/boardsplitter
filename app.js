@@ -1153,6 +1153,8 @@ function renderPreview() {
       const previewCanvas = document.createElement('canvas');
       previewCanvas.width = maxTileWidth;
       previewCanvas.height = tileDisplayHeightRounded;
+      previewCanvas.setAttribute('role', 'img');
+      previewCanvas.setAttribute('aria-label', 'Printable page preview, tile ' + getPageLabel(row, col));
       const pCtx = previewCanvas.getContext('2d');
 
       // White background (represents paper)

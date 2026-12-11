@@ -70,6 +70,8 @@ All other functionality is implemented in vanilla HTML, CSS, and JavaScript.
 
 The interface uses responsive layouts for desktop, tablet, and mobile. Settings become a two-column panel on tablets and a single touch-friendly flow on phones. Theme preference is stored locally in the browser.
 
+BoardSplitter follows the Gonzhome PnP Design Standard (adopted 2026-12-11): the shared denim-blue token set, opaque surfaces, flat print-shop styling, and the accessibility baseline used across the PnP tool family. Stylesheet and script links are versioned to avoid stale-cache mismatches on GitHub Pages.
+
 The header’s Related Sites pill links to PnPFinder, PnP Daily, PnP Launchpad, PnPTools, Card Prototyper, Card Extractor, Card Formatter, and Geeklist Generator.
 
 ## Project Structure

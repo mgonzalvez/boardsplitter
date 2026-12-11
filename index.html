@@ -20,15 +20,18 @@
       document.documentElement.style.colorScheme = theme;
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20260725-6">
+  <link rel="stylesheet" href="styles.css?v=20261211">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'></svg>">
 
   <!-- PDF.js for rendering uploaded PDFs -->
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <!-- jsPDF for multipage PDF export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="app-header">
     <div class="header-inner">
@@ -87,7 +90,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- Upload Section -->
     <section id="upload-section" class="card">
@@ -98,7 +101,7 @@
         </svg>
         <p class="upload-text">Drop a PDF, JPG, or PNG here</p>
         <p class="upload-hint">or click to browse files</p>
-        <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png" hidden>
+        <input type="file" id="file-input" class="sr-only" accept=".pdf,.jpg,.jpeg,.png" aria-label="Board image or PDF file">
       </div>
     </section>
 
@@ -263,7 +266,7 @@
         <div class="preview-header">
           <h2>Preview</h2>
           <div class="preview-header-tools">
-            <div id="page-info" class="page-info"></div>
+            <div id="page-info" class="page-info" aria-live="polite"></div>
             <div class="zoom-controls" role="group" aria-label="Preview zoom">
               <button id="btn-zoom-out" class="zoom-btn" type="button" aria-label="Zoom preview out" title="Zoom out">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -321,6 +324,6 @@
     // Set pdf.js worker before any PDF operations
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   </script>
-  <script src="app.js?v=20260725-6"></script>
+  <script src="app.js?v=20261211"></script>
 </body>
 </html>

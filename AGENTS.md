@@ -271,6 +271,32 @@ Responsive: On tablet/phone, the sidebar stacks above the preview.
 - The preview retains horizontal/vertical scrolling at narrow widths rather than shrinking pages until they are unusable.
 - Reduced-motion preferences suppress decorative transitions.
 
+### Design Standard (adopted 2026-12-11)
+
+- BoardSplitter adopts the Gonzhome PnP Design Standard (portfolio root
+  `DESIGN-STANDARD.md`; reference implementation `card_extractor/`), the same
+  pass applied to `card_formatter/` — the two share this frame.
+- Canonical token block (denim blue, light + dark) with site-specific
+  `--guide-color` (cutting guides) and `--page-border` (tile borders) kept;
+  legacy gradient/violet/glow/float-shadow tokens deleted.
+- Surfaces are opaque `--surface-solid`; backdrop blur is reserved for the
+  sticky header and Related Sites dropdown only. Radii 12/9/8/7 px.
+- Flat fills everywhere (brand mark, primary button, upload icon, slider
+  thumb uses `--accent-solid`); no hover-lift, `:active` press states only.
+- Preview stage carries the functional 24px `--stage-grid` alignment grid;
+  page canvases intentionally remain white.
+- Mono readouts (`--mono` + tabular-nums): zoom readout, page badges,
+  image dimension info, unit labels.
+- Accessibility baseline: skip link → `#main-content`, visually-hidden
+  focusable file input with `:focus-within` ring on the drop zone, preview
+  canvases carry `role="img"` + tile-label aria (set in `app.js`),
+  `aria-live` on `#page-info`, forced-colors focus fallback,
+  `touch-action: manipulation`, safe-area insets.
+- Asset links are versioned (`styles.css?v=`, `app.js?v=`) — bump both
+  whenever markup and scripts change together. The drop zone's decorative
+  center ring was removed (abstract decoration); its dashed border is the
+  domain motif.
+
 ### Related Sites Menu
 
 - The header contains a native `<details>` menu styled as a theme-aware pill and floating panel.
